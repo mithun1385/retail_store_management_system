@@ -1,0 +1,71 @@
+<mvc:View
+    controllerName="retailstore.controller.Orders"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <Page title="Orders" showNavButton="true" navButtonPress=".onNavBack">
+        <headerContent>
+            <Button text="New Order" type="Emphasized" icon="sap-icon://add" press=".onAddOrder" />
+        </headerContent>
+        <subHeader>
+            <Toolbar>
+                <SearchField placeholder="Search by status or amount…" liveChange=".onSearch" width="30%" />
+                <ToolbarSpacer />
+                <Select id="statusFilter" change=".onStatusFilter">
+                    <core:Item xmlns:core="sap.ui.core" key="" text="All Statuses" />
+                    <core:Item xmlns:core="sap.ui.core" key="pending" text="Pending" />
+                    <core:Item xmlns:core="sap.ui.core" key="processing" text="Processing" />
+                    <core:Item xmlns:core="sap.ui.core" key="shipped" text="Shipped" />
+                    <core:Item xmlns:core="sap.ui.core" key="delivered" text="Delivered" />
+                    <core:Item xmlns:core="sap.ui.core" key="cancelled" text="Cancelled" />
+                </Select>
+            </Toolbar>
+        </subHeader>
+        <content>
+            <Table
+                id="ordersTable"
+                items="{ path: '/Orders', parameters: { $count: true, $expand: 'customer' } }"
+                growing="true"
+                growingThreshold="20"
+                mode="SingleSelectLeft"
+                selectionChange=".onSelectionChange">
+
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="Order List" level="H3" />
+                        <ToolbarSpacer />
+                        <Button id="cancelOrderBtn" text="Cancel Order" type="Reject"
+                            enabled="false" press=".onCancelOrder" />
+                    </Toolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column><Text text="Order ID" /></Column>
+                    <Column><Text text="Customer" /></Column>
+                    <Column><Text text="Order Date" /></Column>
+                    <Column><Text text="Status" /></Column>
+                    <Column hAlign="End"><Text text="Total Amount" /></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{ID}" />
+                            <ObjectIdentifier title="{customer/customerName}" />
+                            <Text text="{orderDate}" />
+                            <ObjectStatus
+                                text="{status}"
+                                state="{= ${status} === 'delivered' ? 'Success' :
+                                           ${status} === 'cancelled' ? 'Error' :
+                                           ${status} === 'shipped'   ? 'Warning' : 'None'}" />
+                            <ObjectNumber
+                                number="{path:'totalAmount', type:'sap.ui.model.odata.type.Decimal', formatOptions:{decimals:2}}"
+                                unit="USD" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

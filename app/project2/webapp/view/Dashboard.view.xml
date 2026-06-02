@@ -1,0 +1,72 @@
+<mvc:View
+    controllerName="retailstore.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    displayBlock="true">
+
+    <Page title="Dashboard" showNavButton="false" backgroundDesign="List">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <Title text="RetailStore – Overview" level="H2" class="sapUiMediumMarginBottom" />
+
+                <l:Grid defaultSpan="XL3 L4 M6 S12" class="sapUiSmallMarginBottom">
+                    <GenericTile
+                        header="Customers"
+                        subheader="Manage customer records"
+                        press=".onNav('customers')"
+                        tileContent">
+                        <TileContent footer="View all">
+                            <ImageContent src="sap-icon://customer" />
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Products"
+                        subheader="Catalogue &amp; stock"
+                        press=".onNav('products')">
+                        <TileContent footer="View all">
+                            <ImageContent src="sap-icon://product" />
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Orders"
+                        subheader="Track &amp; manage orders"
+                        press=".onNav('orders')">
+                        <TileContent footer="View all">
+                            <ImageContent src="sap-icon://sales-order" />
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Payments"
+                        subheader="Payment transactions"
+                        press=".onNav('payments')">
+                        <TileContent footer="View all">
+                            <ImageContent src="sap-icon://payment-approval" />
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Inventory"
+                        subheader="Stock levels &amp; updates"
+                        press=".onNav('inventory')">
+                        <TileContent footer="View all">
+                            <ImageContent src="sap-icon://inventory" />
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Suppliers"
+                        subheader="Supplier directory"
+                        press=".onNav('suppliers')">
+                        <TileContent footer="View all">
+                            <ImageContent src="sap-icon://supplier" />
+                        </TileContent>
+                    </GenericTile>
+                </l:Grid>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

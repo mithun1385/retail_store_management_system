@@ -1,0 +1,64 @@
+<mvc:View
+    controllerName="retailstore.controller.Payments"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <Page title="Payments" showNavButton="true" navButtonPress=".onNavBack">
+        <subHeader>
+            <Toolbar>
+                <SearchField placeholder="Search by method or status…" liveChange=".onSearch" width="30%" />
+                <ToolbarSpacer />
+                <Select id="statusFilter" change=".onStatusFilter">
+                    <core:Item xmlns:core="sap.ui.core" key="" text="All Statuses" />
+                    <core:Item xmlns:core="sap.ui.core" key="pending" text="Pending" />
+                    <core:Item xmlns:core="sap.ui.core" key="completed" text="Completed" />
+                    <core:Item xmlns:core="sap.ui.core" key="refunded" text="Refunded" />
+                    <core:Item xmlns:core="sap.ui.core" key="failed" text="Failed" />
+                </Select>
+            </Toolbar>
+        </subHeader>
+        <content>
+            <Table
+                id="paymentsTable"
+                items="{ path: '/Payments', parameters: { $count: true, $expand: 'order' } }"
+                growing="true"
+                growingThreshold="20">
+
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="Payment Transactions" level="H3" />
+                    </Toolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column><Text text="Payment ID" /></Column>
+                    <Column><Text text="Order ID" /></Column>
+                    <Column hAlign="End"><Text text="Amount" /></Column>
+                    <Column><Text text="Method" /></Column>
+                    <Column><Text text="Status" /></Column>
+                    <Column><Text text="Payment Date" /></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{ID}" />
+                            <Text text="{order_ID}" />
+                            <ObjectNumber
+                                number="{path:'paymentAmount', type:'sap.ui.model.odata.type.Decimal', formatOptions:{decimals:2}}"
+                                unit="USD" />
+                            <ObjectStatus text="{paymentMethod}" state="None" />
+                            <ObjectStatus
+                                text="{paymentStatus}"
+                                state="{= ${paymentStatus} === 'completed' ? 'Success' :
+                                           ${paymentStatus} === 'failed'    ? 'Error' :
+                                           ${paymentStatus} === 'refunded'  ? 'Warning' : 'None'}" />
+                            <Text text="{paymentDate}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

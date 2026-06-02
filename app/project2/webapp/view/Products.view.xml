@@ -1,0 +1,70 @@
+<mvc:View
+    controllerName="retailstore.controller.Products"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <Page title="Products" showNavButton="true" navButtonPress=".onNavBack">
+        <headerContent>
+            <Button text="Add Product" type="Emphasized" icon="sap-icon://add" press=".onAddProduct" />
+        </headerContent>
+        <subHeader>
+            <Toolbar>
+                <SearchField placeholder="Search products…" liveChange=".onSearch" width="30%" />
+                <ToolbarSpacer />
+                <Select id="categoryFilter" change=".onCategoryFilter">
+                    <core:Item xmlns:core="sap.ui.core" key="" text="All Categories" />
+                    <core:Item xmlns:core="sap.ui.core" key="Electronics" text="Electronics" />
+                    <core:Item xmlns:core="sap.ui.core" key="Clothing" text="Clothing" />
+                    <core:Item xmlns:core="sap.ui.core" key="Home &amp; Garden" text="Home &amp; Garden" />
+                    <core:Item xmlns:core="sap.ui.core" key="Sports" text="Sports" />
+                    <core:Item xmlns:core="sap.ui.core" key="Books" text="Books" />
+                </Select>
+            </Toolbar>
+        </subHeader>
+        <content>
+            <Table
+                id="productsTable"
+                items="{ path: '/Products', parameters: { $count: true } }"
+                growing="true"
+                growingThreshold="20"
+                mode="SingleSelectLeft"
+                selectionChange=".onSelectionChange">
+
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="Product Catalogue" level="H3" />
+                        <ToolbarSpacer />
+                        <Button id="editProductBtn" icon="sap-icon://edit" text="Edit"
+                            enabled="false" press=".onEditProduct" />
+                        <Button id="deleteProductBtn" icon="sap-icon://delete" text="Delete"
+                            type="Reject" enabled="false" press=".onDeleteProduct" />
+                    </Toolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column><Text text="ID" /></Column>
+                    <Column><Text text="Product Name" /></Column>
+                    <Column><Text text="Category" /></Column>
+                    <Column hAlign="End"><Text text="Price (USD)" /></Column>
+                    <Column hAlign="End"><Text text="Stock Qty" /></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{ID}" />
+                            <ObjectIdentifier title="{productName}" />
+                            <ObjectStatus text="{category}" state="Information" />
+                            <ObjectNumber number="{path:'price', type:'sap.ui.model.odata.type.Decimal', formatOptions:{style:'standard', decimals:2}}" unit="USD" />
+                            <ObjectNumber
+                                id="stockQtyCell"
+                                number="{stockQuantity}"
+                                state="{= ${stockQuantity} === 0 ? 'Error' : ${stockQuantity} &lt; 20 ? 'Warning' : 'Success'}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

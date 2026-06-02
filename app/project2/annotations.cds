@@ -1,0 +1,1 @@
+using RetailStoreService as service from '../../srv/service';

@@ -1,0 +1,58 @@
+<mvc:View
+    controllerName="retailstore.controller.Suppliers"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <Page id="_IDGenPage1" title="Suppliers" showNavButton="true" navButtonPress=".onNavBack">
+        <headerContent>
+            <Button id="_IDGenButton" text="Add Supplier" type="Emphasized" icon="sap-icon://add" press=".onAddSupplier" />
+        </headerContent>
+        <subHeader>
+            <Toolbar id="_IDGenToolbar">
+                <SearchField id="_IDGenSearchField" placeholder="Search suppliers…" liveChange=".onSearch" width="30%" />
+            </Toolbar>
+        </subHeader>
+        <content>
+            <Table
+                id="suppliersTable"
+                items="{ path: '/Suppliers', parameters: { $count: true } }"
+                growing="true"
+                growingThreshold="20"
+                mode="SingleSelectLeft"
+                selectionChange=".onSelectionChange">
+
+                <headerToolbar>
+                    <Toolbar id="_IDGenToolbar1">
+                        <Title id="_IDGenTitle" text="Supplier Directory" level="H3" />
+                        <ToolbarSpacer id="_IDGenToolbarSpacer" />
+                        <Button id="editSupplierBtn" icon="sap-icon://edit" text="Edit"
+                            enabled="false" press=".onEditSupplier" />
+                        <Button id="deleteSupplierBtn" icon="sap-icon://delete" text="Delete"
+                            type="Reject" enabled="false" press=".onDeleteSupplier" />
+                    </Toolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column id="_IDGenColumn"><Text id="_IDGenText" text="ID" /></Column>
+                    <Column id="_IDGenColumn1"><Text id="_IDGenText1" text="Supplier Name" /></Column>
+                    <Column id="_IDGenColumn2"><Text id="_IDGenText2" text="Email" /></Column>
+                    <Column id="_IDGenColumn3"><Text id="_IDGenText3" text="Phone" /></Column>
+                    <Column id="_IDGenColumn4"><Text id="_IDGenText4" text="Address" /></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem id="_IDGenColumnListItem">
+                        <cells>
+                            <Text id="_IDGenText5" text="{ID}" />
+                            <ObjectIdentifier id="_IDGenObjectIdentifier" title="{supplierName}" />
+                            <Text id="_IDGenText6" text="{email}" />
+                            <Text id="_IDGenText7" text="{phone}" />
+                            <Text id="_IDGenText8" text="{address}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

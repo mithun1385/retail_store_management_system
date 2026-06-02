@@ -1,0 +1,23 @@
+<mvc:View
+    controllerName="retailstore.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:unified="sap.ui.unified"
+    displayBlock="true">
+
+    <Shell id="appShell">
+        <f:ShellBar
+            id="shellBar"
+            title="RetailStore"
+            secondTitle="SAP BTP · CAPM"
+            showNotifications="false"
+            homeIconTooltip="Home">
+            <f:additionalContent>
+                <Button icon="sap-icon://home" press=".onNavToDashboard" tooltip="Dashboard" />
+            </f:additionalContent>
+        </f:ShellBar>
+
+        <NavContainer id="navContainer" />
+    </Shell>
+</mvc:View>

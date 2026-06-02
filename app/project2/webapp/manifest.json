@@ -1,0 +1,77 @@
+{
+  "_version": "1.58.0",
+  "sap.app": {
+    "id": "retailstore",
+    "type": "application",
+    "title": "RetailStore",
+    "description": "SAP BTP CAPM Retail Store",
+    "applicationVersion": { "version": "1.0.0" },
+    "dataSources": {
+      "mainService": {
+        "uri": "/retail/",
+        "type": "OData",
+        "settings": { "odataVersion": "4.0" }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "retailstore.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "appView"
+    },
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": { "sap.m": {}, "sap.ui.table": {}, "sap.f": {} }
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode": "Server",
+          "autoExpandSelect": true
+        }
+      },
+      "i18n": {
+        "type": "sap/ui/model/resource/ResourceModel",
+        "settings": { "bundleName": "retailstore.i18n.i18n" }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "type": "View",
+        "viewType": "XML",
+        "path": "retailstore.view",
+        "controlId": "navContainer",
+        "controlAggregation": "pages",
+        "transition": "slide",
+        "async": true
+      },
+      "routes": [
+        { "pattern": "", "name": "dashboard", "target": "dashboard" },
+        { "pattern": "customers", "name": "customers", "target": "customers" },
+        { "pattern": "products", "name": "products", "target": "products" },
+        { "pattern": "orders", "name": "orders", "target": "orders" },
+        { "pattern": "payments", "name": "payments", "target": "payments" },
+        { "pattern": "inventory", "name": "inventory", "target": "inventory" },
+        { "pattern": "suppliers", "name": "suppliers", "target": "suppliers" }
+      ],
+      "targets": {
+        "dashboard": { "id": "dashboard", "name": "Dashboard" },
+        "customers": { "id": "customers", "name": "Customers" },
+        "products":  { "id": "products",  "name": "Products"  },
+        "orders":    { "id": "orders",    "name": "Orders"    },
+        "payments":  { "id": "payments",  "name": "Payments"  },
+        "inventory": { "id": "inventory", "name": "Inventory" },
+        "suppliers": { "id": "suppliers", "name": "Suppliers" }
+      }
+    }
+  }
+}

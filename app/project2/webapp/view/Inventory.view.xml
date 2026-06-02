@@ -1,0 +1,52 @@
+<mvc:View
+    controllerName="retailstore.controller.Inventory"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <Page title="Inventory" showNavButton="true" navButtonPress=".onNavBack">
+        <headerContent>
+            <Button text="Update Stock" type="Emphasized" icon="sap-icon://synchronize"
+                press=".onUpdateStock" />
+        </headerContent>
+        <content>
+            <Table
+                id="inventoryTable"
+                items="{ path: '/Inventory', parameters: { $count: true, $expand: 'product,supplier' } }"
+                growing="true"
+                growingThreshold="20"
+                mode="SingleSelectLeft"
+                selectionChange=".onSelectionChange">
+
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="Inventory Records" level="H3" />
+                    </Toolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column><Text text="Inventory ID" /></Column>
+                    <Column><Text text="Product" /></Column>
+                    <Column><Text text="Supplier" /></Column>
+                    <Column hAlign="End"><Text text="Available Stock" /></Column>
+                    <Column><Text text="Updated Date" /></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{ID}" />
+                            <ObjectIdentifier title="{product/productName}" text="{product/category}" />
+                            <Text text="{supplier/supplierName}" />
+                            <ObjectNumber
+                                number="{availableStock}"
+                                state="{= ${availableStock} === 0 ? 'Error' :
+                                           ${availableStock} &lt; 20 ? 'Warning' : 'Success'}" />
+                            <Text text="{updatedDate}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
